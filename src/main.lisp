@@ -1,8 +1,7 @@
 (defpackage cl-robots
   (:use :cl
         :esrap)
-  (:import-from #:cl-unicode 
-                #:has-property)
+  (:local-nicknames (#:u #:unicode-protocol))
   (:export #:read-robots.txt
            #:sitemaps))
 (in-package :cl-robots)
@@ -18,7 +17,7 @@
   (:constant nil))
 
 (defun unicode-control-character-p (ch)
-  (has-property ch "Cc"))
+  (eq (u:general-category ch) :cc))
 
 (defrule utf8-char-noctl
     (not (unicode-control-character-p character)))

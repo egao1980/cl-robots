@@ -1,8 +1,10 @@
 (defsystem "cl-robots"
-  :version "0.1.0"
+  :version "0.2.0"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ("esrap" "cl-unicode")
+  :depends-on ("esrap" (:version "unicode-protocol" "0.2.0")
+               ;; best Unicode backend for this Lisp (cl-stack#932)
+               (:version "cl-stack-unicode" "0.1.0"))
   :components ((:module "src"
                 :components
                 ((:file "main"))))
