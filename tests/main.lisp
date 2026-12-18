@@ -75,3 +75,11 @@ Sitemap: https://www.rt.com/newssitemap.xml
        (equal
         (list "https://www.rt.com/sitemap.xml" "https://www.rt.com/newssitemap.xml") 
         (sitemaps (read-robots.txt *rt-robots*)))))))
+
+(deftest control-characters
+  (testing "non-ASCII letters are fine in a path or URL"
+    (ok (equal '("https://例え.jp/sitemap.xml")
+               (sitemaps (read-robots.txt "Sitemap: https://例え.jp/sitemap.xml")))))
+  (testing "a control character (General_Category Cc) is not"
+    (ok (signals (read-robots.txt (format nil "Sitemap: https://a~cb.jp/~%" (code-char 7)))
+                 'esrap:esrap-parse-error))))
